@@ -1,0 +1,20 @@
+<?php
+header("Content-Type: application/json");
+
+// If user only wants list of symbols
+if (isset($_GET['symbols'])) {
+    $data = file_get_contents("https://api.exchangerate.host/symbols");
+    echo $data;
+    exit;
+}
+
+// Conversion request
+$from = $_GET['from'] ?? 'USD';
+$to = $_GET['to'] ?? 'INR';
+$amount = $_GET['amount'] ?? 1;
+
+$url = "https://api.exchangerate.host/convert?from=$from&to=$to&amount=$amount";
+$response = file_get_contents($url);
+
+echo $response;
+?>
